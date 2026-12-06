@@ -131,7 +131,7 @@ width = 560
 height = 620
 open_near_click = true
 keyboard_focus = "exclusive"
-capture_keys = ["Up", "Down", "shift+Return"]
+capture_keys = ["Up", "Down", "Left", "Right", "Tab", "shift+Tab", "shift+ISO_Left_Tab", "shift+Return"]
 
 [[panel]]
 id = "editor"
