@@ -45,6 +45,13 @@ noctalia msg panel-toggle ghillb/prompt-library:library
 noctalia msg panel-toggle ghillb/prompt-library:editor   # add a new prompt
 ```
 
+To open the library next to the bar icon from a keyboard shortcut, bind this
+command in your compositor. It sends the bar widget a `toggle` event:
+
+```sh
+noctalia msg plugin ghillb/prompt-library:launcher focused toggle
+```
+
 ## Settings
 
 | Setting | Type | Default | Description |
