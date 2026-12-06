@@ -107,6 +107,12 @@ its data folder. It runs `wtype -s 1` once to check paste support, and each past
 runs `sh -c 'sleep …; exec wtype …'` to send the shortcut. There is no network
 access. Removing the plugin leaves your prompts in place.
 
+## Screenshots
+
+| Library | Row actions | Editor |
+| --- | --- | --- |
+| ![Library in Tree view](docs/library.png) | ![Edit, pin and delete on a row](docs/row-actions.png) | ![Editing a prompt](docs/editor.png) |
+
 ## Development
 
 ```sh
