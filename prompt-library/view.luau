@@ -402,7 +402,10 @@ end
 
 local function move(delta)
   if #visibleIds == 0 then return end
-  selected = math.clamp(selected + delta, 1, #visibleIds)
+  -- Wraps around, so Down on the last entry goes back to the first.
+  local target = (selected - 1 + delta) % #visibleIds + 1
+  if target == selected then return end
+  selected = target
   focusedAction = nil
   render()
 end
@@ -460,7 +463,7 @@ end
 local M = {}
 
 function M.onOpen()
-  actionsKey, focusedAction = nil, nil
+  actionsKey, focusedAction, heldStep = nil, nil, nil
   confirmDeleteId = nil
   openCount += 1
   query, selected = "", 1
@@ -478,11 +481,37 @@ function M.onOpen()
   paste.probe(function() render() end)
 end
 
+-- Noctalia filters key repeat for captured chords, so a held Up or Down
+-- repeats here: one step on press, then steady steps after a short delay.
+local REPEAT_DELAY_MS, REPEAT_EVERY_MS = 350, 45
+local heldStep, heldMs, nextStepMs = nil, 0, 0
+
+local function stopRepeat()
+  heldStep = nil
+  panel.setNeedsFrameTick(false)
+end
+
+function M.onFrameTick(deltaMs)
+  if not heldStep then stopRepeat(); return end
+  heldMs += deltaMs
+  local steps = 0
+  while heldMs >= nextStepMs do
+    steps += 1
+    nextStepMs += REPEAT_EVERY_MS
+  end
+  if steps > 0 then move(heldStep * steps) end
+end
+
 function M.onKey(chord, pressed)
+  if chord == "Down" or chord == "Up" then
+    if not pressed then stopRepeat(); return end
+    heldStep, heldMs, nextStepMs = chord == "Down" and 1 or -1, 0, REPEAT_DELAY_MS
+    move(heldStep)
+    panel.setNeedsFrameTick(true)
+    return
+  end
   if not pressed then return end
-  if chord == "Down" then move(1)
-  elseif chord == "Up" then move(-1)
-  elseif chord == "Tab" then cycleAction(1)
+  if chord == "Tab" then cycleAction(1)
   elseif chord == "shift+Tab" or chord == "shift+ISO_Left_Tab" then cycleAction(-1)
   elseif chord == "Right" then stepIn()
   elseif chord == "Left" then stepOut()
