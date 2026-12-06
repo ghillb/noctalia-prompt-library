@@ -14,8 +14,10 @@
 - `editor_panel.luau` is a separate panel for the add/edit form (`editor.luau`).
   The library panel captures Up, Down and Shift+Enter for list navigation, and
   captured chords would break caret movement in the multiline prompt field. The
-  panels hand over through `noctalia.state` (`edit_request`, `return_view`); the
-  editor re-reads the library before each write.
+  library passes the prompt to edit through `noctalia.state` (`edit_request`);
+  the editor re-reads the library before each write. The editor closes to the
+  bar instead of reopening the library: a panel opened from plugin code cannot
+  anchor to the bar icon, so the library would jump to its fallback position.
 
 ## Constraints
 
