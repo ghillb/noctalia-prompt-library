@@ -1,0 +1,11 @@
+[[plugin]]
+id = "ghillb/prompt-library"
+name = "Prompt Library"
+version = "0.1.0"
+plugin_api = 33
+author = "ghillb"
+license = "MIT"
+icon = "prompt"
+description = "Organise reusable prompts in categories, then copy or paste them into the focused window."
+tags = ["bar", "panel", "productivity", "ai", "utility"]
+dependencies = ["wtype"]
