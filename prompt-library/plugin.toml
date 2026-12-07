@@ -25,8 +25,9 @@ key = "paste_shortcut"
 type = "select"
 label_key = "settings.paste_shortcut.label"
 description_key = "settings.paste_shortcut.description"
-default = "follow"
+default = "off"
 options = [
+  { value = "off", label_key = "settings.paste_shortcut.off" },
   { value = "follow", label_key = "settings.paste_shortcut.follow" },
   { value = "ctrl_shift_v", label_key = "settings.paste_shortcut.ctrl_shift_v" },
   { value = "ctrl_v", label_key = "settings.paste_shortcut.ctrl_v" },
